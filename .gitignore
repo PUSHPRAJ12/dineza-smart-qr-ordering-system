@@ -34,3 +34,27 @@ Thumbs.db
 
 # Coverage & testing
 coverage/
+
+
+
+
+### ChatGPT_Handoff.md
+This file contains our internal planning and development notes.
+It includes the initial architecture decisions, the feature roadmap, and the step-by-step technical specifications.
+
+**Why it exists:**
+This is essentially the project blueprint. When we were designing the system, we needed a single source of truth to document:
+- The **technical stack** (React, Node, MongoDB, Socket.io, Tailwind)
+- The **system architecture** (real-time updates, modular components, two-panel kitchen display)
+- The **step-by-step implementation plan** (how to build each feature)
+- **Development progress** (checkpoints and next steps)
+
+**How to use it:**
+- **Before implementing a new feature:** Check the roadmap in this file to understand the plan.
+- **When debugging or refactoring:** Refer to the technical specs for architectural guidance.
+- **When onboarding new developers:** This file provides a complete overview of the project's design and implementation history.
+
+**Important notes:**
+- This file is **maintained as we go**. It's updated after each major development phase to reflect the current state of the project.
+- It contains **both high-level strategy and low-level technical details**, so it's useful for both architects and developers.
+- It's the **single source of truth** for our development process, ensuring everyone is aligned on the project's direction.
