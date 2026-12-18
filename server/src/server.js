@@ -20,9 +20,14 @@ const clientIndexPath = path.join(clientDistPath, 'index.html');
 
 const app = express();
 
+// Allowed frontend origins
 const isAllowedOrigin = (origin) =>
   !origin ||
   origin === env.clientUrl ||
+  origin === 'https://dineza-smart-qr-ordering-system.vercel.app' ||
+  /^https:\/\/dineza-smart-qr-ordering-system-[a-z0-9-]+-pushpraj12\.vercel\.app$/.test(
+    origin
+  ) ||
   /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)(:\d+)?$/.test(
     origin
   ) ||
@@ -30,13 +35,14 @@ const isAllowedOrigin = (origin) =>
     origin
   );
 
-// Core security & parsing middleware (allow LAN HTTP and external dish imagery cleanly)
+// Core security & parsing middleware
 app.use(
   helmet({
     contentSecurityPolicy: false,
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 );
+
 app.use(
   cors({
     origin: (origin, callback) => {
@@ -48,6 +54,7 @@ app.use(
     credentials: true,
   })
 );
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -61,15 +68,17 @@ const apiLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
 });
+
 app.use('/api', apiLimiter);
 
 // API routes
 app.use('/api', apiRoutes);
 app.use('/api', notFoundHandler);
 
-// Serve built React app on port 5000 so single-port LAN & HTTPS tunnels work seamlessly
+// Serve built React app
 if (fs.existsSync(clientIndexPath)) {
   app.use(express.static(clientDistPath));
+
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/socket.io')) {
       return next();
